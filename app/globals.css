@@ -40,7 +40,10 @@
   }
 
   .dark {
-    --pulse-hero: linear-gradient(135deg, #111834 0%, #1d2a55 100%);
+    /* Dark mode lifts the hero ABOVE the card value (cards sit near #1a1d30).
+       The old range bracketed the card colour and the hero vanished in
+       grayscale. */
+    --pulse-hero: linear-gradient(135deg, #25356a 0%, #303b7a 100%);
     --background: 235 28% 6%;
     --foreground: 220 20% 96%;
 

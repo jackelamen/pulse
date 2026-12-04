@@ -21,8 +21,12 @@
  * better against its lightest stop.
  *
  * `hero` and `heroDark` are the matching content-panel surfaces on Today,
- * applied by SettingsRuntime. They sit in the darker half of the same ramp so a
- * panel anchors rather than glows, and never introduce a hue of their own.
+ * applied by SettingsRuntime. In light mode the hero sits in the darker half of
+ * the ramp so it anchors rather than glows. In dark mode it runs from the light
+ * hero's end stop to the rail's lightest stop, one clear step above the dark
+ * card surface; a darker hero blended into the cards. Neither introduces a hue
+ * of its own. Muted text (74% white) stays at 4.5:1 or better on every
+ * heroDark stop.
  *
  * Preview strings must stay literal -- Tailwind scans this file for them.
  */
@@ -32,7 +36,7 @@ export const SIDEBAR_THEMES = {
     label: "Midnight",
     rail: "linear-gradient(180deg, #1a2550 0%, #253568 48%, #303b7a 100%)",
     hero: "linear-gradient(135deg, #151e41 0%, #25356a 100%)",
-    heroDark: "linear-gradient(135deg, #111936 0%, #1e2c57 100%)",
+    heroDark: "linear-gradient(135deg, #25356a 0%, #303b7a 100%)",
     preview: "bg-[linear-gradient(135deg,#1a2550,#303b7a)]",
   },
   /** Blue-violet, one clear step off Midnight. */
@@ -40,7 +44,7 @@ export const SIDEBAR_THEMES = {
     label: "Indigo",
     rail: "linear-gradient(180deg, #271a51 0%, #34256a 48%, #442f79 100%)",
     hero: "linear-gradient(135deg, #1f1542 0%, #34256a 100%)",
-    heroDark: "linear-gradient(135deg, #1a1136 0%, #2b1e57 100%)",
+    heroDark: "linear-gradient(135deg, #34256a 0%, #442f79 100%)",
     preview: "bg-[linear-gradient(135deg,#271a51,#442f79)]",
   },
   /** Plum. Pushed toward magenta so it reads distinctly from Indigo. */
@@ -48,7 +52,7 @@ export const SIDEBAR_THEMES = {
     label: "Violet",
     rail: "linear-gradient(180deg, #451b50 0%, #592768 48%, #6d3177 100%)",
     hero: "linear-gradient(135deg, #381641 0%, #592768 100%)",
-    heroDark: "linear-gradient(135deg, #2e1236 0%, #492056 100%)",
+    heroDark: "linear-gradient(135deg, #592768 0%, #6d3177 100%)",
     preview: "bg-[linear-gradient(135deg,#451b50,#6d3177)]",
   },
   /** Deep teal. Hue shifts cyan-ward as it lightens. Two lightness points lower for perceptual weight. */
@@ -56,7 +60,7 @@ export const SIDEBAR_THEMES = {
     label: "Ocean",
     rail: "linear-gradient(180deg, #17374a 0%, #225063 48%, #2b6373 100%)",
     hero: "linear-gradient(135deg, #122c3a 0%, #225063 100%)",
-    heroDark: "linear-gradient(135deg, #0f232f 0%, #1b4150 100%)",
+    heroDark: "linear-gradient(135deg, #225063 0%, #2b6373 100%)",
     preview: "bg-[linear-gradient(135deg,#17374a,#2b6373)]",
   },
   /** Near-neutral slate for anyone who wants no hue at all. */
@@ -64,7 +68,7 @@ export const SIDEBAR_THEMES = {
     label: "Graphite",
     rail: "linear-gradient(180deg, #272b35 0%, #353a46 48%, #414853 100%)",
     hero: "linear-gradient(135deg, #1e2229 0%, #353a46 100%)",
-    heroDark: "linear-gradient(135deg, #181b21 0%, #2a2e37 100%)",
+    heroDark: "linear-gradient(135deg, #353a46 0%, #414853 100%)",
     preview: "bg-[linear-gradient(135deg,#272b35,#414853)]",
   },
   /** Muted deep green. Two lightness points lower for perceptual weight. */
@@ -72,7 +76,7 @@ export const SIDEBAR_THEMES = {
     label: "Forest",
     rail: "linear-gradient(180deg, #1b4134 0%, #255543 48%, #30644d 100%)",
     hero: "linear-gradient(135deg, #153329 0%, #255543 100%)",
-    heroDark: "linear-gradient(135deg, #102820 0%, #1e4335 100%)",
+    heroDark: "linear-gradient(135deg, #255543 0%, #30644d 100%)",
     preview: "bg-[linear-gradient(135deg,#1b4134,#30644d)]",
   },
 } as const;

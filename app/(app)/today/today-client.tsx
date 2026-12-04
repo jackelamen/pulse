@@ -20,7 +20,7 @@ import { useLists } from "@/lib/lists/queries";
 import { isHabitDueOn } from "@/lib/habits/dates";
 import { isSameDay } from "@/lib/date";
 import { useUi } from "@/lib/ui/store";
-import { formatDateLong } from "@/lib/utils";
+import { cn, formatDateLong } from "@/lib/utils";
 import type { Task } from "@/lib/tasks/types";
 import type { Habit } from "@/lib/habits/types";
 import { useRouter } from "next/navigation";
@@ -273,8 +273,8 @@ function PriorityPanel({
 
   return (
     <section className="pulse-pane overflow-hidden">
-      <div className="border-b border-border px-5 py-4">
-        <SectionHeader className="mb-0">Priority queue</SectionHeader>
+      <div className="border-b border-border px-4 py-3.5 md:px-7 md:py-4">
+        <SectionHeader className="mb-0 px-0">Priority queue</SectionHeader>
       </div>
       {tasks.length === 0 ? (
         <p className="m-5 rounded-xl bg-muted/40 px-4 py-5 text-sm font-medium text-muted-foreground">
@@ -292,7 +292,7 @@ function PriorityPanel({
           {tasks.map((task) => (
             <li
               key={task.id}
-              className="grid gap-3 px-5 py-4 md:grid-cols-[minmax(0,1.7fr)_0.75fr_0.9fr_0.7fr] md:items-center md:gap-4 md:px-7"
+              className="px-4 py-3 md:grid md:grid-cols-[minmax(0,1.7fr)_0.75fr_0.9fr_0.7fr] md:items-center md:gap-4 md:px-7 md:py-4"
             >
               <div className="flex min-w-0 items-start gap-3">
                 <Checkbox
@@ -309,28 +309,30 @@ function PriorityPanel({
                   >
                     {task.title}
                   </button>
-                  {task.tags && task.tags.length > 0 && (
-                    <div className="mt-1 flex flex-wrap gap-1.5">
-                      {task.tags.map((name) => (
-                        <Link
-                          key={name}
-                          href={`/tags/${encodeURIComponent(name)}`}
-                          onClick={(e) => e.stopPropagation()}
-                          className="text-xs font-medium hover:underline"
-                          style={{ color: tagColor(name) }}
-                        >
-                          #{name}
-                        </Link>
-                      ))}
-                    </div>
-                  )}
+                  {/* Phone: priority, project, time and tags share one meta
+                      line under the title instead of stacking as four rows. */}
+                  <div className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-muted-foreground md:hidden">
+                    <span className={priorityBadgeClass(task.priority, true)}>{priorityWord(task.priority)}</span>
+                    {task.list_id && projects.get(task.list_id) && (
+                      <ProjectCell project={projects.get(task.list_id)} compact />
+                    )}
+                    {(task.start_at || task.due_at) && (
+                      <span className="pulse-figure">{formatCompactDue(task)}</span>
+                    )}
+                    <TagLinks tags={task.tags} />
+                  </div>
+                  <div className="mt-1 hidden flex-wrap gap-1.5 md:flex">
+                    <TagLinks tags={task.tags} />
+                  </div>
                 </div>
               </div>
-              <div>
+              <div className="hidden md:block">
                 <span className={priorityBadgeClass(task.priority)}>{priorityWord(task.priority)}</span>
               </div>
-              <ProjectCell project={task.list_id ? projects.get(task.list_id) : undefined} />
-              <div className="text-sm font-medium text-muted-foreground">
+              <div className="hidden md:block">
+                <ProjectCell project={task.list_id ? projects.get(task.list_id) : undefined} />
+              </div>
+              <div className="hidden text-sm font-medium text-muted-foreground md:block">
                 {task.start_at || task.due_at ? formatCompactDue(task) : "Today"}
               </div>
             </li>
@@ -580,10 +582,35 @@ function FocusDock({
   );
 }
 
-function ProjectCell({ project }: { project?: ProjectMeta }) {
+function TagLinks({ tags }: { tags: string[] | null }) {
+  if (!tags || tags.length === 0) return null;
+  return (
+    <>
+      {tags.map((name) => (
+        <Link
+          key={name}
+          href={`/tags/${encodeURIComponent(name)}`}
+          onClick={(e) => e.stopPropagation()}
+          className="text-xs font-medium hover:underline"
+          style={{ color: tagColor(name) }}
+        >
+          #{name}
+        </Link>
+      ))}
+    </>
+  );
+}
+
+function ProjectCell({ project, compact = false }: { project?: ProjectMeta; compact?: boolean }) {
   if (!project) return <div className="text-sm text-muted-foreground">No project</div>;
   return (
-    <div className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
+    <div
+      className={
+        compact
+          ? "flex min-w-0 items-center gap-1.5"
+          : "flex items-center gap-2 text-sm font-medium text-muted-foreground"
+      }
+    >
       <span
         className="h-2 w-2 shrink-0 rounded-full"
         style={{ backgroundColor: project.color ?? "hsl(var(--muted-foreground))" }}
@@ -600,7 +627,7 @@ function SectionHeader({
   children: React.ReactNode;
   className?: string;
 }) {
-  return <h2 className={`pulse-section-label mb-3 text-[12px] text-foreground/70 ${className}`}>{children}</h2>;
+  return <h2 className={cn("pulse-section-label mb-3 text-[12px] text-foreground/70", className)}>{children}</h2>;
 }
 
 function LeftoverSection({
@@ -619,15 +646,18 @@ function LeftoverSection({
           <AlertTriangle className="h-3.5 w-3.5" />
           Overdue · {tasks.length}
         </div>
-        <div className="ml-auto flex flex-wrap items-center gap-1.5">
+        {/* One verb, three destinations: short labels keep all three on one
+            line on a phone instead of wrapping the last button alone. */}
+        <div className="flex w-full items-center gap-1.5 sm:ml-auto sm:w-auto">
+          <span className="mr-1 text-xs text-muted-foreground">Move all to</span>
           <Button size="sm" variant="outline" disabled={pending} onClick={() => onBulk("today")}>
-            Move to today
+            Today
           </Button>
           <Button size="sm" variant="outline" disabled={pending} onClick={() => onBulk("tomorrow")}>
-            Push to tomorrow
+            Tomorrow
           </Button>
           <Button size="sm" variant="ghost" disabled={pending} onClick={() => onBulk("inbox")}>
-            Send to inbox
+            Inbox
           </Button>
         </div>
       </div>
@@ -683,9 +713,10 @@ function priorityWord(priority: Task["priority"]) {
   return "None";
 }
 
-function priorityBadgeClass(priority: Task["priority"]) {
-  const base =
-    "inline-flex rounded-md px-2.5 py-1 text-xs font-semibold uppercase tracking-wider";
+function priorityBadgeClass(priority: Task["priority"], compact = false) {
+  const base = compact
+    ? "inline-flex rounded px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider"
+    : "inline-flex rounded-md px-2.5 py-1 text-xs font-semibold uppercase tracking-wider";
   if (priority >= 3) return `${base} bg-rose-100 text-rose-700 dark:bg-rose-500/15 dark:text-rose-200`;
   if (priority === 2) return `${base} bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-200`;
   return `${base} bg-muted text-muted-foreground`;
