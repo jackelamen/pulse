@@ -28,7 +28,7 @@ export function ShortcutsOverlay() {
       aria-label="Keyboard shortcuts"
     >
       <div
-        className="pulse-pane w-full max-w-md p-6 shadow-xl"
+        className="pulse-pane w-full max-w-md p-6 shadow-overlay"
         onClick={(e) => e.stopPropagation()}
       >
         <h2 className="font-display text-lg font-semibold">Keyboard shortcuts</h2>

@@ -139,7 +139,7 @@ function Panel({ selectedId, onClose }: { selectedId: string; onClose: () => voi
     <Drawer onClose={onClose}>
       {/* Header */}
       <div className="flex items-center gap-2 border-b border-border px-3 py-2">
-        <button onClick={onClose} className="rounded p-1 hover:bg-muted" aria-label="Close">
+        <button onClick={onClose} className="rounded-md p-1 hover:bg-muted" aria-label="Close">
           <X className="h-4 w-4" />
         </button>
         <span className="text-xs text-muted-foreground">
@@ -199,9 +199,9 @@ function Panel({ selectedId, onClose }: { selectedId: string; onClose: () => voi
           className="mt-2 min-h-[80px] w-full resize-y rounded-md border border-border bg-transparent px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
         />
 
-        <section className="mt-4 rounded-2xl border border-border bg-muted/20 p-3">
+        <section className="mt-4 rounded-lg border border-border bg-muted/20 p-3">
           <div className="mb-2 flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            <div className="pulse-section-label flex items-center gap-2">
               <ListChecks className="h-3.5 w-3.5" />
               Checklist
             </div>
@@ -480,7 +480,7 @@ function Drawer({ children, onClose }: { children: React.ReactNode; onClose: () 
       <aside
         role="dialog"
         aria-modal="true"
-        className="fixed right-0 top-0 z-40 flex h-dvh w-full flex-col bg-card shadow-2xl sm:w-[420px]"
+        className="fixed right-0 top-0 z-40 flex h-dvh w-full flex-col bg-card shadow-overlay sm:w-[420px]"
       >
         {children}
       </aside>

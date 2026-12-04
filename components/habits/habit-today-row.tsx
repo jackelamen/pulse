@@ -17,7 +17,7 @@ export function HabitTodayRow({ compact = false }: { compact?: boolean }) {
   return (
     <section className={compact ? "space-y-2" : "pulse-pane p-4"}>
       {!compact && (
-        <h2 className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+        <h2 className="pulse-section-label mb-3 flex items-center gap-2">
           <Repeat className="h-3.5 w-3.5" />
           Habits due today
         </h2>
@@ -34,7 +34,7 @@ export function HabitTodayRow({ compact = false }: { compact?: boolean }) {
               disabled={toggle.isPending}
               className={cn(
                 "flex items-center gap-3 rounded-lg border px-3 py-2 text-left transition-colors",
-                compact && "rounded-2xl py-3",
+                compact && "rounded-xl py-3",
                 done ? "border-emerald-300 bg-emerald-50 dark:border-emerald-500/30 dark:bg-emerald-500/10" : "border-border bg-card hover:bg-muted/50"
               )}
             >

@@ -43,11 +43,11 @@ export function SidebarLists() {
 
   return (
     <div className="px-2">
-      <div className="flex items-center justify-between px-3 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+      <div className="flex items-center justify-between px-3 pb-1 pulse-caps">
         <span>Projects</span>
         <div className="flex items-center gap-1">
           <button
-            className="rounded p-0.5 text-muted-foreground hover:bg-card hover:text-foreground"
+            className="rounded-md p-0.5 text-muted-foreground hover:bg-card hover:text-foreground"
             aria-label="Add folder"
             onClick={() => setCreatingFolder(true)}
             title="New project group"
@@ -55,7 +55,7 @@ export function SidebarLists() {
             <FolderIcon className="h-3 w-3" />
           </button>
           <button
-            className="rounded p-0.5 text-muted-foreground hover:bg-card hover:text-foreground"
+            className="rounded-md p-0.5 text-muted-foreground hover:bg-card hover:text-foreground"
             aria-label="Add project"
             onClick={() => setCreatingList({ folderId: null })}
             title="New project"
@@ -95,7 +95,7 @@ export function SidebarLists() {
                     if (e.key === "Enter") e.currentTarget.blur();
                     else if (e.key === "Escape") setRenamingId(null);
                   }}
-                  className="w-full rounded border border-border bg-card px-1 text-[12px] text-foreground outline-none focus:ring-1 focus:ring-ring"
+                  className="w-full rounded-md border border-border bg-card px-1 text-[12px] text-foreground outline-none focus:ring-1 focus:ring-ring"
                 />
               ) : (
                 <span
@@ -114,7 +114,7 @@ export function SidebarLists() {
                   e.stopPropagation();
                   setCreatingList({ folderId: folder.id });
                 }}
-                className="ml-auto rounded p-0.5 opacity-0 hover:bg-muted group-hover:opacity-100"
+                className="ml-auto rounded-md p-0.5 opacity-0 hover:bg-muted group-hover:opacity-100"
                 aria-label="Add project to group"
               >
                 <Plus className="h-3 w-3" />
@@ -128,7 +128,7 @@ export function SidebarLists() {
                     : `Delete group "${folder.name}"?`;
                   if (window.confirm(msg)) deleteFolder.mutate(folder.id);
                 }}
-                className="rounded p-0.5 opacity-0 hover:bg-muted hover:text-destructive group-hover:opacity-100"
+                className="rounded-md p-0.5 opacity-0 hover:bg-muted hover:text-destructive group-hover:opacity-100"
                 aria-label="Delete group"
                 title="Delete group"
               >

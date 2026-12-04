@@ -119,7 +119,7 @@ export function MonthView({ anchor, instances }: { anchor: Date; instances: Virt
                           })
                         );
                       }}
-                      className={`truncate rounded px-1 text-[10px] ${t.busy ? "text-white" : ""}`}
+                      className={`truncate rounded-sm px-1 text-[10px] ${t.busy ? "text-white" : ""}`}
                       style={
                         t.busy
                           ? { background: c }

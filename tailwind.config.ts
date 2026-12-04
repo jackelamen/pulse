@@ -70,6 +70,14 @@ const config: Config = {
         display: ["var(--font-display)", "var(--font-body)", "ui-sans-serif", "sans-serif"],
         mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
       },
+      // Three elevation steps, defined per theme in globals.css. Before this
+      // there were ~20 one-off shadow values, including a coral glow that
+      // ignored the user's accent setting.
+      boxShadow: {
+        xs: "var(--shadow-xs)",
+        pane: "var(--shadow-pane)",
+        overlay: "var(--shadow-overlay)",
+      },
       borderRadius: {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",

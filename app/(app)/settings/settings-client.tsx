@@ -94,7 +94,7 @@ export function SettingsClient() {
   return (
     <div className="space-y-5">
       <section className="pulse-pane p-5">
-        <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+        <h2 className="pulse-section-label mb-4">
           Account
         </h2>
         <div className="grid gap-4 sm:grid-cols-2">
@@ -133,7 +133,7 @@ export function SettingsClient() {
       </section>
 
       <section className="pulse-pane p-5">
-        <h2 className="mb-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+        <h2 className="pulse-section-label mb-4 flex items-center gap-2">
           <CalendarCheck2 className="h-3.5 w-3.5" />
           Google Calendar
         </h2>
@@ -252,7 +252,7 @@ export function SettingsClient() {
       </section>
 
       <section className="pulse-pane p-5">
-        <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+        <h2 className="pulse-section-label mb-4">
           Appearance
         </h2>
         <div className="grid gap-4 sm:grid-cols-2">
@@ -340,7 +340,7 @@ export function SettingsClient() {
       </section>
 
       <section className="pulse-pane p-5">
-        <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+        <h2 className="pulse-section-label mb-4">
           Calendar defaults
         </h2>
         <div className="grid gap-4 sm:grid-cols-3">
@@ -377,7 +377,7 @@ export function SettingsClient() {
       </section>
 
       <section className="pulse-pane p-5">
-        <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+        <h2 className="pulse-section-label mb-4">
           Focus defaults
         </h2>
         <div className="grid gap-4 sm:grid-cols-3">
@@ -443,7 +443,7 @@ export function SettingsClient() {
       </section>
 
       <section className="pulse-pane p-5">
-        <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+        <h2 className="pulse-section-label mb-4">
           Launch tools
         </h2>
         <div className="grid gap-3 sm:grid-cols-2">

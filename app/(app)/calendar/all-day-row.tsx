@@ -120,7 +120,7 @@ function AllDayChip({ task }: { task: VirtualTask }) {
       onDragStart={handleDragStart}
       onClick={() => openTask(task.id)}
       title={`${task.title} · ${task.busy ? "Busy" : "Free"}`}
-      className="block w-full cursor-grab truncate rounded px-1.5 py-0.5 text-left text-[11px] font-medium active:cursor-grabbing"
+      className="block w-full cursor-grab truncate rounded-sm px-1.5 py-0.5 text-left text-[11px] font-medium active:cursor-grabbing"
       style={
         task.busy
           ? { background: accent, color: "#fff" }

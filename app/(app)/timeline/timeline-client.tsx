@@ -15,7 +15,7 @@ export function TimelineClient() {
   return (
     <section className="pulse-pane overflow-hidden">
       <div className="flex flex-wrap items-center gap-3 border-b border-border px-5 py-4 md:px-7">
-        <div className="grid h-10 w-10 place-items-center rounded-2xl bg-primary/15 text-primary">
+        <div className="grid h-10 w-10 place-items-center rounded-xl bg-primary/15 text-primary">
           <Clock3 className="h-5 w-5" />
         </div>
         <div>
@@ -29,7 +29,7 @@ export function TimelineClient() {
       {today.isLoading ? (
         <div className="px-7 py-10 text-sm text-muted-foreground">Loading timeline...</div>
       ) : scheduled.length === 0 ? (
-        <div className="m-5 rounded-2xl border border-dashed border-border bg-muted/35 px-5 py-10 text-sm text-muted-foreground md:m-7">
+        <div className="m-5 rounded-xl border border-dashed border-border bg-muted/35 px-5 py-10 text-sm text-muted-foreground md:m-7">
           No timed tasks yet. Add a start time and duration to a task to place it here.
         </div>
       ) : (
@@ -58,7 +58,7 @@ function TimelineTask({ task }: { task: Task }) {
       <div className="relative hidden justify-center md:flex md:pt-6">
         <span className="relative z-10 h-4 w-4 rounded-full bg-primary ring-4 ring-primary/15" />
       </div>
-      <div className="rounded-2xl border border-border bg-card p-4 shadow-[0_10px_30px_rgba(20,24,45,0.06)] transition-colors hover:border-primary/25">
+      <div className="rounded-xl border border-border bg-card p-4 shadow-pane transition-colors hover:border-primary/25">
         <div className="flex min-w-0 items-start gap-3">
           <Checkbox
             checked={!!task.completed_at}

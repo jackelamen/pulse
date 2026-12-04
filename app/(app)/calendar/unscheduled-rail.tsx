@@ -29,7 +29,7 @@ export function UnscheduledRail() {
   return (
     <aside className="flex h-full min-h-0 flex-col rounded-xl border border-border bg-card">
       <div className="border-b border-border px-3 py-2">
-        <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+        <h2 className="pulse-section-label">
           Unscheduled
         </h2>
       </div>
@@ -68,7 +68,7 @@ function DraggableTaskCard({ task }: { task: Task }) {
     <li
       draggable
       onDragStart={handleDragStart}
-      className="cursor-grab rounded-md border border-border bg-card/80 px-2 py-1.5 text-xs shadow-sm transition-colors hover:bg-muted/40 active:cursor-grabbing"
+      className="cursor-grab rounded-md border border-border bg-card/80 px-2 py-1.5 text-xs shadow-xs transition-colors hover:bg-muted/40 active:cursor-grabbing"
     >
       <div className="flex items-start gap-1.5">
         {task.priority > 0 && (

@@ -140,7 +140,7 @@ export function FocusClient() {
 
         <div className="px-5 py-8 text-center">
           <div className="mx-auto mb-5 max-w-md">
-            <label className="mb-1 block text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            <label className="mb-1 block text-left text-xs font-medium text-muted-foreground">
               Focus task
             </label>
             <select
@@ -184,7 +184,7 @@ export function FocusClient() {
                         ? `+${formatClock(overtimeSeconds)}`
                         : formatClock(remaining)}
                   </div>
-                  <div className="mt-2 text-xs uppercase tracking-wider text-muted-foreground">
+                  <div className="pulse-caps mt-2 font-medium">
                     {state === "idle"
                       ? mode === "flow"
                         ? "Open-ended"
@@ -287,7 +287,7 @@ export function FocusClient() {
       <aside className="space-y-5">
         <HistoryChart sessions={last7.data ?? []} />
         <section className="pulse-pane p-4">
-          <h2 className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          <h2 className="pulse-section-label mb-3 flex items-center gap-2">
             <BarChart3 className="h-3.5 w-3.5" />
             Recent sessions
           </h2>
@@ -358,13 +358,13 @@ function HistoryChart({ sessions }: { sessions: Array<{ started_at: string; actu
 
   return (
     <section className="pulse-pane p-4">
-      <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+      <h2 className="pulse-section-label mb-4">
         Last 7 days
       </h2>
       <div className="flex h-32 items-end gap-2">
         {days.map((d, i) => (
           <div key={d.toISOString()} className="flex flex-1 flex-col items-center gap-1">
-            <div className="flex h-24 w-full items-end rounded bg-muted/50 px-1">
+            <div className="flex h-24 w-full items-end rounded-md bg-muted/50 px-1">
               <div
                 className="w-full rounded-sm bg-primary"
                 style={{ height: `${Math.max(4, (totals[i] / max) * 100)}%` }}

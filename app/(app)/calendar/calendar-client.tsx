@@ -64,7 +64,7 @@ export function CalendarClient() {
             <button
               key={m}
               onClick={() => setMode(m)}
-              className={`rounded px-2.5 py-1 text-xs capitalize transition-colors ${
+              className={`rounded-md px-2.5 py-1 text-xs capitalize transition-colors ${
                 mode === m ? "bg-muted text-foreground" : "text-muted-foreground hover:bg-muted/50"
               }`}
             >

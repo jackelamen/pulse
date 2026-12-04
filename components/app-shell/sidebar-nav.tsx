@@ -101,12 +101,12 @@ export function SidebarNav({ email, name }: { email?: string | null; name?: stri
   }
 
   return (
-    <nav className="flex h-full overflow-hidden border-r border-white/10 text-white shadow-[12px_0_32px_rgba(15,16,32,0.12)]">
+    <nav className="flex h-full overflow-hidden border-r border-white/10 text-white">
       <div
         className="flex w-[74px] shrink-0 flex-col items-center px-3 py-4"
         style={{ background: "var(--pulse-sidebar-rail)" }}
       >
-        <PulseMark className="mb-7 h-11 w-11 shrink-0 shadow-[0_10px_24px_rgba(0,0,0,0.22)] [border-radius:17px]" />
+        <PulseMark className="mb-7 h-11 w-11 shrink-0 [border-radius:17px]" />
         <div className="flex flex-1 flex-col items-center gap-4">
           {RAIL.map((item) => {
             const Icon = item.icon;
@@ -119,9 +119,9 @@ export function SidebarNav({ email, name }: { email?: string | null; name?: stri
                 title={item.label}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "grid h-11 w-11 place-items-center rounded-2xl transition-colors",
+                  "grid h-11 w-11 place-items-center rounded-xl transition-colors",
                   active
-                    ? "bg-white text-[#26345f] shadow-[0_12px_24px_rgba(0,0,0,0.18)]"
+                    ? "bg-white text-[#26345f]"
                     : "text-white/75 hover:bg-white/10 hover:text-white"
                 )}
               >
@@ -137,7 +137,7 @@ export function SidebarNav({ email, name }: { email?: string | null; name?: stri
             title="Refresh data"
             onClick={refreshData}
             disabled={refreshing}
-            className="grid h-10 w-10 place-items-center rounded-2xl hover:bg-white/10 hover:text-white"
+            className="grid h-10 w-10 place-items-center rounded-xl hover:bg-white/10 hover:text-white"
           >
             <RefreshCw className={cn("h-5 w-5", refreshing && "animate-spin")} />
           </button>
@@ -146,7 +146,7 @@ export function SidebarNav({ email, name }: { email?: string | null; name?: stri
             aria-label="Keyboard shortcuts"
             title="Keyboard shortcuts (?)"
             onClick={() => setShortcutsOpen(true)}
-            className="grid h-10 w-10 place-items-center rounded-2xl hover:bg-white/10 hover:text-white"
+            className="grid h-10 w-10 place-items-center rounded-xl hover:bg-white/10 hover:text-white"
           >
             <Keyboard className="h-5 w-5" />
           </button>
@@ -160,7 +160,7 @@ export function SidebarNav({ email, name }: { email?: string | null; name?: stri
         <button
           type="button"
           onClick={() => openQuickAdd()}
-          className="ml-auto grid h-9 w-9 place-items-center rounded-xl bg-card text-muted-foreground shadow-[0_6px_18px_rgba(20,24,45,0.08)] hover:text-foreground dark:border dark:border-border"
+          className="ml-auto grid h-9 w-9 place-items-center rounded-lg border border-border bg-card text-muted-foreground shadow-xs hover:text-foreground"
           aria-label="New task"
         >
           <Plus className="h-5 w-5" />
@@ -170,12 +170,12 @@ export function SidebarNav({ email, name }: { email?: string | null; name?: stri
       <div className="px-3">
         <button
           onClick={() => setPaletteOpen(true)}
-          className="flex w-full items-center gap-2 rounded-2xl border border-border bg-card px-3 py-2.5 text-sm text-muted-foreground shadow-[0_8px_24px_rgba(20,24,45,0.06)] transition-colors hover:text-foreground dark:shadow-[0_10px_24px_rgba(0,0,0,0.22)]"
+          className="flex w-full items-center gap-2 rounded-lg border border-border bg-card px-3 py-2.5 text-sm text-muted-foreground shadow-xs transition-colors hover:text-foreground"
           aria-label="Search and commands"
         >
           <Search className="h-4 w-4" />
           <span>Search or jump</span>
-          <span className="ml-auto rounded-lg border border-border bg-muted px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+          <span className="ml-auto rounded-md border border-border bg-muted px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
             ⌘K
           </span>
         </button>
@@ -197,7 +197,6 @@ export function SidebarNav({ email, name }: { email?: string | null; name?: stri
         </>
       ) : (
         <div className="mt-4 px-2">
-          <div className="pulse-eyebrow px-3 pb-1">{modeTitle(mode)}</div>
           <div className="space-y-0.5">
             {itemsForMode(mode).map((item) => (
               <NavLink key={item.href} item={item} active={path.startsWith(item.href)} />
@@ -259,7 +258,7 @@ function NavLink({ item, active }: { item: NavItem; active: boolean }) {
     <Link
       href={item.href}
       className={cn(
-        "flex items-center gap-3 rounded-2xl px-3 py-2.5 text-[15px] transition-colors",
+        "flex items-center gap-3 rounded-lg px-3 py-2.5 text-[15px] transition-colors",
         active
           ? "bg-muted text-foreground"
           : "text-muted-foreground hover:bg-card hover:text-foreground"

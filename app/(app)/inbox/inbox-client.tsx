@@ -10,7 +10,7 @@ export function InboxClient() {
   return (
     <div className="space-y-5">
       <QuickAdd
-        placeholder="What's on your mind?"
+        placeholder="Capture a task, sort it later"
         defaultListId={null}
       />
 

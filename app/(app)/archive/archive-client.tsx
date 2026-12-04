@@ -64,7 +64,7 @@ export function ArchiveClient() {
           <div className="mb-3 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <CheckCircle2 className="h-4 w-4 text-primary" />
-              <h2 className="pulse-section-label">
+              <h2 className="pulse-section-label mb-2">
                 Completed ({completedNotArchived.length})
               </h2>
             </div>
@@ -125,7 +125,7 @@ export function ArchiveClient() {
       <section className="pulse-pane p-4">
         <div className="mb-3 flex items-center gap-2">
           <ArchiveIcon className="h-4 w-4 text-primary" />
-          <h2 className="pulse-section-label">Archived</h2>
+          <h2 className="pulse-section-label mb-2">Archived</h2>
         </div>
 
         <div className="relative mb-3">

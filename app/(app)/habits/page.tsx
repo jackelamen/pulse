@@ -7,9 +7,6 @@ export default function HabitsPage() {
     <div className="pulse-page-wide">
       <header className="mb-5 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
-            Daily rhythm
-          </p>
           <h1 className="pulse-title">
             Habits
           </h1>

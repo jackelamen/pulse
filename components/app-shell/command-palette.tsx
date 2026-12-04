@@ -192,7 +192,7 @@ export function CommandPalette() {
       aria-label="Command palette"
     >
       <div
-        className="pulse-pane w-full max-w-xl overflow-hidden shadow-2xl"
+        className="pulse-pane w-full max-w-xl overflow-hidden shadow-overlay"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-2 border-b border-border px-3 py-2">

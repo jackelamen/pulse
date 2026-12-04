@@ -39,7 +39,7 @@ export function UpcomingClient() {
 
       {/* Week strip */}
       <section>
-        <h2 className="pulse-eyebrow mb-2 block px-2">
+        <h2 className="pulse-section-label mb-2 block px-2">
           This week
         </h2>
         <div className="space-y-2">
@@ -54,7 +54,7 @@ export function UpcomingClient() {
 
       {/* Next 30 list */}
       <section>
-        <h2 className="pulse-eyebrow mb-2 block px-2">
+        <h2 className="pulse-section-label mb-2 block px-2">
           Beyond this week
         </h2>
         <div className="space-y-2">

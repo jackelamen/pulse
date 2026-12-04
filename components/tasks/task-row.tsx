@@ -128,7 +128,7 @@ export function TaskRow({
           "group relative z-10 flex items-start gap-3 rounded-xl border px-3.5 transition-colors",
           done
             ? "border-border/40 bg-muted/30 shadow-none"
-            : "border-border/70 bg-card shadow-[0_1px_2px_rgba(20,24,45,0.04)] hover:border-border hover:bg-muted/35 hover:shadow-[0_10px_26px_rgba(20,24,45,0.07)]",
+            : "border-border/70 bg-card shadow-xs hover:border-border hover:bg-muted/35",
           dense ? "py-2" : "py-3",
           dragX === 0 && "transition-transform"
         )}

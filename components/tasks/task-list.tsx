@@ -72,7 +72,7 @@ export function TaskList({
                 ) : (
                   <span className="h-2 w-2 rounded-full bg-muted-foreground/30" />
                 )}
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                <h3 className="pulse-section-label">
                   {group.label}
                 </h3>
                 <span className="text-xs text-muted-foreground">{group.tasks.length}</span>

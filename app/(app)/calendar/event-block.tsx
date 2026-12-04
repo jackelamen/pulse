@@ -100,7 +100,7 @@ export function EventBlock({
       id={`evt-${task.id}`}
       draggable
       onDragStart={handleDragStart}
-      className={`group absolute z-10 cursor-grab overflow-hidden rounded-md px-2 py-1 text-[11px] shadow-sm active:cursor-grabbing ${task.busy ? "border border-white/20 text-white" : ""}`}
+      className={`group absolute z-10 cursor-grab overflow-hidden rounded-md px-2 py-1 text-[11px] shadow-xs active:cursor-grabbing ${task.busy ? "border border-white/20 text-white" : ""}`}
       style={{
         top,
         height,

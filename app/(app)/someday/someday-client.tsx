@@ -15,7 +15,7 @@ export function SomedayClient() {
         defaultTags={["someday"]}
       />
 
-      <div className="rounded-2xl border border-border bg-muted/25 px-4 py-3 text-sm text-muted-foreground">
+      <div className="rounded-xl border border-border bg-muted/25 px-4 py-3 text-sm text-muted-foreground">
         Tasks appear here when they have the{" "}
         <span className="font-medium text-foreground">#someday</span> tag.
       </div>

@@ -161,7 +161,7 @@ function ColorDot({ color, onPick }: { color: string; onPick: (c: string) => voi
       />
       {open && (
         <div
-          className="pulse-pane absolute left-0 top-6 z-10 grid w-max grid-cols-6 gap-1.5 p-2 shadow-lg"
+          className="pulse-pane absolute left-0 top-6 z-10 grid w-max grid-cols-6 gap-1.5 p-2 shadow-overlay"
           onMouseLeave={() => setOpen(false)}
         >
           {COLORS.map((c) => (
@@ -202,9 +202,9 @@ function Menu({
       </Button>
       {open && (
         <div
-          className="pulse-pane absolute right-0 top-9 z-10 w-48 p-1 shadow-lg"
+          className="pulse-pane absolute right-0 top-9 z-10 w-48 p-1 shadow-overlay"
         >
-          <label className="block px-2 pb-1 pt-1.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+          <label className="block px-2 pb-1 pt-1.5 text-xs font-medium text-muted-foreground">
             Group
             <select
               value={folderId ?? ""}
@@ -261,7 +261,7 @@ function BoardView({ tasks }: { tasks: Task[] }) {
         return (
           <div key={col.key} className="rounded-xl bg-muted/50 p-2">
             <div className="mb-2 flex items-center justify-between px-2 pt-1">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              <h3 className="pulse-section-label">
                 {col.label}
               </h3>
               <span className="text-xs text-muted-foreground">{items.length}</span>
@@ -272,7 +272,7 @@ function BoardView({ tasks }: { tasks: Task[] }) {
                   key={t.id}
                   className={cn(
                     "pulse-pane",
-                    "transition-shadow hover:shadow-md"
+                    "transition-colors hover:border-border hover:bg-muted/35"
                   )}
                 >
                   <TaskRow task={t} dense />

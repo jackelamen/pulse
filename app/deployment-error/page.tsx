@@ -6,7 +6,7 @@ export default function DeploymentErrorPage() {
   return (
     <main className="flex min-h-dvh items-center justify-center bg-background p-6">
       <section className="pulse-pane max-w-xl p-8">
-        <div className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+        <div className="pulse-eyebrow mb-3">
           Pulse deployment
         </div>
         <h1 className="font-display text-3xl font-semibold text-foreground">
@@ -29,8 +29,8 @@ export default function DeploymentErrorPage() {
         </div>
 
         <p className="mt-5 text-xs leading-5 text-muted-foreground">
-          Check <code className="rounded bg-muted px-1.5 py-0.5">/api/health</code> after
-          redeploying. It should return <code className="rounded bg-muted px-1.5 py-0.5">ok: true</code>.
+          Check <code className="rounded-md bg-muted px-1.5 py-0.5">/api/health</code> after
+          redeploying. It should return <code className="rounded-md bg-muted px-1.5 py-0.5">ok: true</code>.
         </p>
       </section>
     </main>

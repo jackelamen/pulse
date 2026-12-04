@@ -139,7 +139,7 @@ function LoginForm() {
           onClick={() => {
             setMode((m) => (m === "signin" ? "signup" : "signin"));
           }}
-          className="mt-5 rounded text-xs text-muted-foreground underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="mt-5 rounded-md text-xs text-muted-foreground underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           {mode === "signin" ? "Create an account" : "Already have an account? Sign in"}
         </button>

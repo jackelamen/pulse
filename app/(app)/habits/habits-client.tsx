@@ -166,9 +166,9 @@ function HabitWeekStrip({
               aria-pressed={isSelected}
               aria-label={`Select ${day.toLocaleDateString(undefined, { weekday: "long", month: "short", day: "numeric" })}`}
               className={cn(
-                "flex min-h-24 flex-col items-center justify-center rounded-2xl border px-2 py-3 text-center transition-colors",
+                "flex min-h-24 flex-col items-center justify-center rounded-xl border px-2 py-3 text-center transition-colors",
                 isSelected
-                  ? "border-primary/60 bg-primary/15 text-foreground shadow-[0_10px_24px_rgba(20,24,45,0.08)]"
+                  ? "border-primary/60 bg-primary/15 text-foreground"
                   : isToday
                     ? "border-primary/25 bg-primary/5 text-foreground hover:bg-primary/10"
                     : "border-transparent bg-transparent text-muted-foreground hover:bg-muted/40",
@@ -334,11 +334,11 @@ function HabitGroup({
   return (
     <section>
       <div className="mb-2 flex items-center gap-2 px-1">
-        <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">{title}</h3>
+        <h3 className="pulse-section-label">{title}</h3>
         <span className="text-xs text-muted-foreground">{habits.length}</span>
       </div>
       {habits.length === 0 ? (
-        <p className="rounded-2xl bg-muted/40 px-4 py-5 text-sm text-muted-foreground">{empty}</p>
+        <p className="rounded-xl bg-muted/40 px-4 py-5 text-sm text-muted-foreground">{empty}</p>
       ) : (
         <ul className="space-y-2">
           {habits.map((habit) => (
@@ -380,9 +380,9 @@ function HabitListItem({
     <li>
       <div
         className={cn(
-          "group flex items-center gap-3 rounded-2xl border bg-card px-3 py-3 transition-all",
+          "group flex items-center gap-3 rounded-xl border bg-card px-3 py-3 transition-all",
           selected
-            ? "border-primary/45 shadow-[0_14px_34px_rgba(20,24,45,0.08)]"
+            ? "border-primary/45 shadow-pane"
             : "border-border/70 hover:border-primary/25 hover:bg-muted/25"
         )}
       >
@@ -439,7 +439,7 @@ function Segment({
           type="button"
           onClick={() => onChange(option)}
           className={cn(
-            "rounded px-2.5 py-1 text-xs capitalize transition-colors",
+            "rounded-md px-2.5 py-1 text-xs capitalize transition-colors",
             value === option ? "bg-muted text-foreground" : "text-muted-foreground hover:bg-muted/50"
           )}
         >
@@ -587,7 +587,7 @@ function HabitDetailPanel({
 
         <div>
           <div className="mb-3 flex items-center justify-between">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+            <h3 className="pulse-section-label">
               Last 90 days
             </h3>
             <span className="text-xs font-medium text-muted-foreground">{stats.rate}% this month</span>
@@ -648,7 +648,7 @@ function Heatmap({
         const complete = (done.get(key) ?? 0) > 0;
         const clickable = due && !!onToggle;
         const className = cn(
-          "aspect-square rounded-[3px]",
+          "aspect-square rounded-sm",
           !due && "bg-transparent",
           due && !complete && "bg-muted",
           complete && "bg-emerald-500",
@@ -677,7 +677,7 @@ function Heatmap({
 
 function Stat({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
   return (
-    <div className="rounded-2xl border border-border/60 bg-muted/40 px-3 py-3">
+    <div className="rounded-xl border border-border/60 bg-muted/40 px-3 py-3">
       <div className="flex items-center gap-1 text-xs text-muted-foreground">
         {icon}
         {label}

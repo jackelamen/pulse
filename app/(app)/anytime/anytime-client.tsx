@@ -11,7 +11,7 @@ export function AnytimeClient() {
     <div className="space-y-5">
       <QuickAdd placeholder="Add something you can do anytime" defaultListId={null} />
 
-      <div className="rounded-2xl border border-border bg-muted/25 px-4 py-3 text-sm text-muted-foreground">
+      <div className="rounded-xl border border-border bg-muted/25 px-4 py-3 text-sm text-muted-foreground">
         Tasks appear here when both <span className="font-medium text-foreground">Starts</span> and{" "}
         <span className="font-medium text-foreground">Due</span> are empty.
       </div>

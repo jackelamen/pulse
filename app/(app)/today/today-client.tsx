@@ -112,7 +112,7 @@ export function TodayClient({ firstName }: { firstName: string | null }) {
               <button
                 type="button"
                 onClick={() => setShowDone((v) => !v)}
-                className="flex w-full items-center justify-between rounded-md px-2 py-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground hover:bg-muted/50"
+                className="pulse-section-label flex w-full items-center justify-between rounded-md px-2 py-1.5 hover:bg-muted/50"
               >
                 <span>
                   Done today · {plural(done.length, "task")}
@@ -209,7 +209,7 @@ function DashboardHero({
 
   return (
     <section
-      className="overflow-hidden rounded-2xl border border-white/10 px-4 py-4 text-white shadow-[0_16px_42px_rgba(3,10,25,0.16)] md:px-6 md:py-5"
+      className="overflow-hidden rounded-xl border border-white/10 px-4 py-4 text-white shadow-pane md:px-6 md:py-5"
       style={{ background: "var(--pulse-hero)" }}
     >
       <div className="flex flex-col gap-3">
@@ -274,7 +274,7 @@ function PriorityPanel({
   return (
     <section className="pulse-pane overflow-hidden">
       <div className="border-b border-border px-4 py-3.5 md:px-7 md:py-4">
-        <SectionHeader className="mb-0 px-0">Priority queue</SectionHeader>
+        <SectionHeader className="mb-0">Priority queue</SectionHeader>
       </div>
       {tasks.length === 0 ? (
         <p className="m-5 rounded-xl bg-muted/40 px-4 py-5 text-sm font-medium text-muted-foreground">
@@ -282,7 +282,7 @@ function PriorityPanel({
         </p>
       ) : (
         <div>
-          <div className="hidden grid-cols-[minmax(0,1.7fr)_0.75fr_0.9fr_0.7fr] gap-4 border-b border-border bg-muted/40 px-7 py-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground md:grid">
+          <div className="hidden grid-cols-[minmax(0,1.7fr)_0.75fr_0.9fr_0.7fr] gap-4 border-b border-border bg-muted/40 px-7 py-3 pulse-caps md:grid">
             <span>Title</span>
             <span>Priority</span>
             <span>Project</span>
@@ -627,7 +627,7 @@ function SectionHeader({
   children: React.ReactNode;
   className?: string;
 }) {
-  return <h2 className={cn("pulse-section-label mb-3 text-[12px] text-foreground/70", className)}>{children}</h2>;
+  return <h2 className={cn("pulse-section-label mb-3", className)}>{children}</h2>;
 }
 
 function LeftoverSection({
@@ -642,7 +642,7 @@ function LeftoverSection({
   return (
     <section className="rounded-xl border border-amber-300/50 bg-amber-50 p-4 dark:border-amber-500/30 dark:bg-amber-500/5">
       <div className="mb-3 flex flex-wrap items-center gap-2">
-        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-300">
+        <div className="flex items-center gap-2 text-[13px] font-semibold text-amber-700 dark:text-amber-300">
           <AlertTriangle className="h-3.5 w-3.5" />
           Overdue · {tasks.length}
         </div>
@@ -715,7 +715,7 @@ function priorityWord(priority: Task["priority"]) {
 
 function priorityBadgeClass(priority: Task["priority"], compact = false) {
   const base = compact
-    ? "inline-flex rounded px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider"
+    ? "inline-flex rounded-sm px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider"
     : "inline-flex rounded-md px-2.5 py-1 text-xs font-semibold uppercase tracking-wider";
   if (priority >= 3) return `${base} bg-rose-100 text-rose-700 dark:bg-rose-500/15 dark:text-rose-200`;
   if (priority === 2) return `${base} bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-200`;

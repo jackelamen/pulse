@@ -37,7 +37,7 @@ export function LogbookClient() {
       <section className="pulse-pane p-4">
         <div className="mb-3 flex items-center gap-2">
           <ListChecks className="h-4 w-4 text-primary" />
-          <h2 className="pulse-section-label">Completed tasks</h2>
+          <h2 className="pulse-section-label mb-2">Completed tasks</h2>
         </div>
         {tasks.isLoading ? (
           <p className="px-2 py-6 text-sm text-muted-foreground">Loading...</p>
@@ -49,7 +49,7 @@ export function LogbookClient() {
           <div className="space-y-5">
             {taskGroups.map((group) => (
               <section key={group.key}>
-                <h3 className="mb-2 px-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                <h3 className="pulse-section-label mb-2 px-1">
                   {group.label}
                 </h3>
                 <TaskList tasks={group.tasks} dense />
@@ -62,7 +62,7 @@ export function LogbookClient() {
       <section className="grid gap-5 lg:grid-cols-2">
         <section className="pulse-pane p-4">
           <div className="flex items-center justify-between gap-3">
-            <h2 className="pulse-section-label">Habit history</h2>
+            <h2 className="pulse-section-label mb-2">Habit history</h2>
             {(habitLogs.data ?? []).length > 0 && (
               <Button
                 type="button"
@@ -117,7 +117,7 @@ export function LogbookClient() {
 
         <section className="pulse-pane p-4">
           <div className="flex items-center justify-between gap-3">
-            <h2 className="pulse-section-label">Focus history</h2>
+            <h2 className="pulse-section-label mb-2">Focus history</h2>
             {(focus.data ?? []).length > 0 && (
               <Button
                 type="button"
@@ -192,7 +192,7 @@ function SummaryCard({
 }) {
   return (
     <div className="pulse-pane flex items-center gap-3 px-4 py-3">
-      <span className="grid h-10 w-10 place-items-center rounded-2xl bg-primary/10 text-primary">
+      <span className="grid h-10 w-10 place-items-center rounded-xl bg-primary/10 text-primary">
         <Icon className="h-4 w-4" />
       </span>
       <span>

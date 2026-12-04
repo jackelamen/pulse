@@ -81,7 +81,7 @@ export function QuickAdd({
     <div
       className={cn(
         "pulse-pane flex flex-col gap-3 px-4 py-3",
-        variant === "overlay" && "shadow-xl",
+        variant === "overlay" && "shadow-overlay",
         className
       )}
     >

@@ -53,7 +53,7 @@ export function SidebarTags() {
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}
-        className="flex w-full items-center gap-1.5 rounded-xl px-3 pb-1 text-left text-[10px] font-semibold uppercase tracking-wider text-muted-foreground hover:text-foreground"
+        className="flex w-full items-center gap-1.5 rounded-lg px-3 pb-1 text-left pulse-caps hover:text-foreground"
       >
         <ChevronRight className={cn("h-3 w-3 transition-transform", open && "rotate-90")} />
         <span>Tags</span>

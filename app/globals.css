@@ -32,10 +32,19 @@
      * per theme (and per light/dark) by SettingsRuntime; this default tracks
      * the default "midnight" rail.
      */
-    --pulse-hero: linear-gradient(135deg, #16203f 0%, #253568 100%);
+    --pulse-hero: #253568;
     /* Minimum legible text alpha on the indigo surfaces (>=4.5:1). */
     --pulse-on-dark-muted: rgba(255, 255, 255, 0.74);
 
+    --shadow-xs: 0 1px 2px rgba(20, 24, 45, 0.05);
+    --shadow-pane: 0 1px 2px rgba(20, 24, 45, 0.04), 0 8px 24px rgba(20, 24, 45, 0.05);
+    --shadow-overlay: 0 24px 64px rgba(15, 16, 32, 0.22);
+
+    /*
+     * Radius steps: md for controls and chips, lg for rows and inputs, xl for
+     * panes, cards and dialogs, full for pills and avatars. sm is reserved for
+     * small data marks (heatmap cells, chart bars, calendar chips).
+     */
     --radius: 0.6rem;
   }
 
@@ -43,7 +52,7 @@
     /* Dark mode lifts the hero ABOVE the card value (cards sit near #1a1d30).
        The old range bracketed the card colour and the hero vanished in
        grayscale. */
-    --pulse-hero: linear-gradient(135deg, #25356a 0%, #303b7a 100%);
+    --pulse-hero: #303b7a;
     --background: 235 28% 6%;
     --foreground: 220 20% 96%;
 
@@ -65,6 +74,10 @@
     --border: 235 20% 22%;
     --input: 235 20% 22%;
     --ring: 16 85% 60%;
+
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-pane: 0 12px 32px rgba(0, 0, 0, 0.35);
+    --shadow-overlay: 0 24px 64px rgba(0, 0, 0, 0.55);
   }
 
   * {
@@ -76,18 +89,9 @@
   }
   body {
     @apply bg-background text-foreground antialiased;
-    background:
-      linear-gradient(180deg, hsl(220 40% 99%) 0%, hsl(var(--background)) 42%),
-      hsl(var(--background));
     font-feature-settings: "ss01";
     overscroll-behavior-y: none;
     -webkit-tap-highlight-color: transparent;
-  }
-  .dark body {
-    background:
-      radial-gradient(circle at top left, hsl(230 32% 15%) 0, transparent 34rem),
-      linear-gradient(180deg, hsl(235 28% 9%) 0%, hsl(var(--background)) 48%),
-      hsl(var(--background));
   }
   button,
   a,
@@ -101,10 +105,7 @@
 /* Pulse-specific utility shortcuts */
 @layer components {
   .pulse-pane {
-    @apply rounded-xl border border-border/80 bg-card shadow-[0_12px_34px_rgba(20,24,45,0.06),0_1px_2px_rgba(20,24,45,0.05)];
-  }
-  .dark .pulse-pane {
-    @apply shadow-[0_2px_0_rgba(255,255,255,0.04),0_18px_42px_rgba(0,0,0,0.45)];
+    @apply rounded-xl border border-border/80 bg-card shadow-pane;
   }
   .pulse-row {
     @apply flex items-center gap-3 rounded-lg px-3 py-2 transition-colors hover:bg-muted/70;
@@ -116,8 +117,20 @@
   .pulse-on-dark-muted {
     color: var(--pulse-on-dark-muted);
   }
+  /*
+   * Labels have three jobs and three styles. Previously ~33 labels were all
+   * small tracked caps at four different letter-spacings, so none ranked.
+   *   pulse-section-label  section headings, sentence case
+   *   pulse-caps           structural labels only: table columns, weekday
+   *                        headers, sidebar group names, priority badges
+   *   pulse-eyebrow        page-level context above a title, at most one per
+   *                        screen
+   */
   .pulse-section-label {
-    @apply mb-2 px-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground;
+    @apply text-[13px] font-semibold text-muted-foreground;
+  }
+  .pulse-caps {
+    @apply text-[11px] font-semibold uppercase tracking-wider text-muted-foreground;
   }
   .pulse-chip {
     @apply inline-flex items-center gap-1 rounded-full border border-border/60 bg-muted/70 px-2 py-0.5 text-[11px] text-muted-foreground;
