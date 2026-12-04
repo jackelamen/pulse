@@ -3,15 +3,15 @@
 import Link from "next/link";
 import type { Route } from "next";
 import { usePathname } from "next/navigation";
-import { Sun, CalendarDays, Layers, Repeat, Timer } from "lucide-react";
+import { Sun, Inbox, CalendarDays, Layers, Repeat } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const TABS: Array<{ href: Route; label: string; icon: React.ComponentType<{ className?: string }> }> = [
   { href: "/today", label: "Today", icon: Sun },
+  { href: "/inbox", label: "Inbox", icon: Inbox },
   { href: "/upcoming", label: "Upcoming", icon: CalendarDays },
   { href: "/projects", label: "Projects", icon: Layers },
   { href: "/habits", label: "Habits", icon: Repeat },
-  { href: "/focus", label: "Focus", icon: Timer },
 ];
 
 export function MobileTabBar() {
