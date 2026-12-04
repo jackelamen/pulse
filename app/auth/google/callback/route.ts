@@ -31,7 +31,7 @@ export async function GET(request: Request) {
     return NextResponse.redirect(appUrl("/settings?google=misconfigured", request));
   }
 
-  const supabase = createClient();
+  const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();

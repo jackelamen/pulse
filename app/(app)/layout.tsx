@@ -15,7 +15,7 @@ import { displayNameForUser } from "@/lib/profile/display";
 import { PulseMark } from "@/components/app-shell/pulse-mark";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
-  const supabase = createClient();
+  const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser().catch((error) => {

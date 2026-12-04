@@ -2,8 +2,9 @@ import { TagDetailClient } from "./tag-detail-client";
 
 export const dynamic = "force-dynamic";
 
-export default function TagDetailPage({ params }: { params: { name: string } }) {
-  const name = decodeURIComponent(params.name);
+export default async function TagDetailPage({ params }: { params: Promise<{ name: string }> }) {
+  const { name: rawName } = await params;
+  const name = decodeURIComponent(rawName);
   return (
     <div className="pulse-page">
       <header className="mb-5">

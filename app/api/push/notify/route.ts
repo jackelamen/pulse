@@ -31,7 +31,7 @@ export async function POST() {
     return NextResponse.json({ error: "VAPID keys not configured" }, { status: 503 });
   }
 
-  const supabase = createClient();
+  const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -126,7 +126,7 @@ export async function POST() {
 }
 
 async function clearReminders(
-  supabase: ReturnType<typeof createClient>,
+  supabase: Awaited<ReturnType<typeof createClient>>,
   ids: string[]
 ) {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any

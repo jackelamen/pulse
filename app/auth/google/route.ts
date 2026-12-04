@@ -21,7 +21,7 @@ export async function GET(request: Request) {
   }
 
   // Must be signed in to Pulse — we link Google to the current Pulse user.
-  const supabase = createClient();
+  const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();

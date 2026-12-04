@@ -12,8 +12,8 @@ type CookieToSet = { name: string; value: string; options?: CookieOptions };
  * set NEXT_PUBLIC_COOKIE_DOMAIN=".theedgex.com" in production env.
  * Leaving it unset keeps cookies host-only, which is what you want in dev.
  */
-export function createClient() {
-  const cookieStore = cookies();
+export async function createClient() {
+  const cookieStore = await cookies();
   const { url, anonKey, cookieDomain } = requireSupabaseEnv();
 
   return createServerClient<Database>(

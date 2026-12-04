@@ -13,7 +13,7 @@ import { createClient } from "@/lib/supabase/server";
  * users' pending rows (same as the cron run), so this just kicks it off.
  */
 export async function POST() {
-  const supabase = createClient();
+  const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
