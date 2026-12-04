@@ -390,15 +390,14 @@ function HabitListItem({
           type="button"
           onClick={() => toggle.mutate({ habitId: habit.id, date: selectedDate })}
           disabled={toggle.isPending}
-          className={cn(
-            "grid h-10 w-10 shrink-0 place-items-center rounded-full border transition-colors",
-            todayDone ? "border-transparent text-white" : "border-transparent text-white"
-          )}
-          style={{
-            background: todayDone
-              ? color
-              : `linear-gradient(135deg, ${color}, ${mixWithWhite(color, 0.28)})`,
-          }}
+          // Logged is filled, unlogged is an outline in the habit's colour.
+          // Both states used to be filled, so the button never showed its state.
+          className="grid h-10 w-10 shrink-0 place-items-center rounded-full border-2 transition-colors"
+          style={
+            todayDone
+              ? { backgroundColor: color, borderColor: color, color: "#fff" }
+              : { borderColor: color, color }
+          }
           aria-label={todayDone ? `Unlog ${habit.name}` : `Log ${habit.name}`}
         >
           {todayDone ? <Check className="h-4 w-4" /> : <Icon className="h-5 w-5" />}
@@ -513,10 +512,8 @@ function HabitDetailPanel({
         {/* Icon + toggle stacked on mobile, side by side on sm+ */}
         <div className="flex shrink-0 flex-col items-center gap-2">
           <div
-            className="grid h-16 w-16 place-items-center rounded-full text-white shadow-[0_14px_28px_rgba(20,24,45,0.14)]"
-            style={{
-              background: `linear-gradient(135deg, ${color}, ${mixWithWhite(color, 0.25)})`,
-            }}
+            className="grid h-16 w-16 place-items-center rounded-full text-white"
+            style={{ backgroundColor: color }}
           >
             <Icon className="h-8 w-8" />
           </div>
@@ -715,17 +712,6 @@ function habitIcon(habit: Habit) {
 
 function isSameDate(a: Date, b: Date) {
   return localDateKey(a) === localDateKey(b);
-}
-
-function mixWithWhite(hex: string, amount: number) {
-  const raw = hex.replace("#", "");
-  if (raw.length !== 6) return hex;
-  const n = Number.parseInt(raw, 16);
-  const r = (n >> 16) & 255;
-  const g = (n >> 8) & 255;
-  const b = n & 255;
-  const mix = (v: number) => Math.round(v + (255 - v) * amount);
-  return `rgb(${mix(r)}, ${mix(g)}, ${mix(b)})`;
 }
 
 function cadenceLabel(habit: Habit) {

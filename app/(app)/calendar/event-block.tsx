@@ -108,7 +108,7 @@ export function EventBlock({
         width: `calc(${widthPct}% - 4px)`,
         // Free (non-blocking) events are tinted and outlined instead of solid.
         ...(task.busy
-          ? { background: `linear-gradient(135deg, ${accent}, ${accent}cc)` }
+          ? { background: accent }
           : {
               background: `${accent}26`,
               color: accent,

@@ -1,17 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import {
-  AlertTriangle,
-  CalendarClock,
-  Check,
-  ChevronDown,
-  Flag,
-  ListChecks,
-  MoreHorizontal,
-  Repeat,
-  Timer,
-} from "lucide-react";
+import { AlertTriangle, Check, ChevronDown, Timer } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { QuickAdd } from "@/components/tasks/quick-add";
@@ -77,13 +67,16 @@ export function TodayClient({ firstName }: { firstName: string | null }) {
     ...log,
     name: habits.data?.find((habit) => habit.id === log.habit_id)?.name ?? "Habit",
   }));
-  const projectNames = useMemo(
-    () => new Map((lists.data ?? []).map((list) => [list.id, list.name])),
+  const projects = useMemo(
+    () =>
+      new Map<string, ProjectMeta>(
+        (lists.data ?? []).map((list) => [list.id, { name: list.name, color: list.color }])
+      ),
     [lists.data]
   );
   const projectProgress = useMemo(
-    () => buildProjectProgress([...(today.data ?? []), ...done], projectNames),
-    [today.data, done, projectNames]
+    () => buildProjectProgress([...(today.data ?? []), ...done], projects),
+    [today.data, done, projects]
   );
 
   return (
@@ -104,16 +97,14 @@ export function TodayClient({ firstName }: { firstName: string | null }) {
             scheduledCount={scheduled.length}
             priorityCount={priorityTasks.length}
             habitCount={dueHabits.length}
+            habitsLogged={dueHabits.filter((habit) => loggedHabitIds.has(habit.id)).length}
             doneCount={done.length}
             completionPercent={completionPercent(today.data ?? [], done)}
           />
 
-          <section>
-            <SectionHeader>Quick capture</SectionHeader>
-            <QuickAdd placeholder="Add task, time, duration, or tag" />
-          </section>
+          <QuickAdd placeholder="Add task, time, duration, or tag" />
 
-          <PriorityPanel tasks={priorityTasks} projectNames={projectNames} />
+          <PriorityPanel tasks={priorityTasks} projects={projects} />
           <AnytimePanel tasks={flexibleTasks} doneCount={done.length} />
 
           {(done.length > 0 || doneHabits.length > 0) && (
@@ -124,7 +115,8 @@ export function TodayClient({ firstName }: { firstName: string | null }) {
                 className="flex w-full items-center justify-between rounded-md px-2 py-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground hover:bg-muted/50"
               >
                 <span>
-                  Done today · {done.length} tasks · {doneHabits.length} habits
+                  Done today · {plural(done.length, "task")}
+                  {doneHabits.length > 0 && ` · ${plural(doneHabits.length, "habit")}`}
                 </span>
                 <ChevronDown
                   className={`h-3.5 w-3.5 transition-transform ${showDone ? "rotate-180" : ""}`}
@@ -177,6 +169,7 @@ function DashboardHero({
   scheduledCount,
   priorityCount,
   habitCount,
+  habitsLogged,
   doneCount,
   completionPercent,
 }: {
@@ -185,6 +178,7 @@ function DashboardHero({
   scheduledCount: number;
   priorityCount: number;
   habitCount: number;
+  habitsLogged: number;
   doneCount: number;
   completionPercent: number;
 }) {
@@ -204,11 +198,13 @@ function DashboardHero({
   const greeting = `${header.greeting}${
     firstName && header.greeting !== "Today" ? `, ${firstName}` : ""
   }`;
-  const items = [
-    { label: "Open", value: openCount, icon: CalendarClock, meta: `${scheduledCount} timed` },
-    { label: "Priority", value: priorityCount, icon: Flag, meta: "focus" },
-    { label: "Habits", value: habitCount, icon: Repeat, meta: `${completionPercent}%` },
-    { label: "Done", value: doneCount, icon: ListChecks, meta: "today" },
+  // Each figure carries its own qualifier. The habits tile used to show the
+  // task completion rate, and two tiles carried filler ("focus", "today").
+  const items: Array<{ label: string; value: number; meta?: string }> = [
+    { label: "Open", value: openCount, meta: `${scheduledCount} timed` },
+    { label: "Priority", value: priorityCount },
+    { label: "Habits", value: habitCount, meta: habitCount > 0 ? `${habitsLogged} logged` : undefined },
+    { label: "Done", value: doneCount, meta: doneCount > 0 ? `${completionPercent}% of today` : undefined },
   ];
 
   return (
@@ -231,31 +227,27 @@ function DashboardHero({
           </p>
         </div>
 
-        <div className="grid grid-cols-4 gap-1.5 sm:gap-2">
-          {items.map(({ label, value, icon: Icon, meta }) => (
-            <div
-              key={label}
-              className="min-w-0 rounded-xl border border-white/10 bg-white/[0.07] px-2.5 py-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] xl:px-3 xl:py-2.5"
-            >
-              <div className="flex items-center gap-1.5">
-                <div className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-white/10 text-white ring-1 ring-white/10">
-                  <Icon className="h-3.5 w-3.5" />
-                </div>
-                <div className="pulse-on-dark-muted hidden min-w-0 truncate text-[11px] font-medium leading-tight sm:block">
-                  {meta}
-                </div>
-              </div>
-              <div className="mt-2 flex min-w-0 items-end gap-1.5">
-                <div className="pulse-figure font-display text-2xl font-semibold leading-none text-white md:text-3xl">
+        {/* Figures sit on the hero directly, divided by hairlines: the numbers
+            are the content, so they get no tile, icon or inner shadow. */}
+        <dl className="grid grid-cols-4 divide-x divide-white/10 border-t border-white/10 pt-3">
+          {items.map(({ label, value, meta }) => (
+            <div key={label} className="min-w-0 px-2 first:pl-0 sm:px-4">
+              <dt className="pulse-on-dark-muted truncate text-[11px] font-medium leading-tight">
+                {label}
+              </dt>
+              <dd className="mt-1 flex min-w-0 items-baseline gap-1.5">
+                <span className="pulse-figure font-display text-2xl font-semibold leading-none text-white md:text-3xl">
                   {value}
-                </div>
-                <div className="truncate pb-0.5 text-[11px] font-medium leading-tight text-white/85 md:text-xs">
-                  {label}
-                </div>
-              </div>
+                </span>
+                {meta && (
+                  <span className="pulse-on-dark-muted hidden truncate text-[11px] leading-tight sm:inline">
+                    {meta}
+                  </span>
+                )}
+              </dd>
             </div>
           ))}
-        </div>
+        </dl>
       </div>
     </section>
   );
@@ -271,19 +263,18 @@ function greetingFor(d: Date) {
 
 function PriorityPanel({
   tasks,
-  projectNames,
+  projects,
 }: {
   tasks: Task[];
-  projectNames: Map<string, string>;
+  projects: Map<string, ProjectMeta>;
 }) {
   const toggle = useToggleComplete();
   const openTask = useUi((s) => s.openTask);
 
   return (
     <section className="pulse-pane overflow-hidden">
-      <div className="flex items-center gap-3 border-b border-border px-5 py-4">
+      <div className="border-b border-border px-5 py-4">
         <SectionHeader className="mb-0">Priority queue</SectionHeader>
-        <MoreHorizontal className="ml-auto h-4 w-4 text-muted-foreground" />
       </div>
       {tasks.length === 0 ? (
         <p className="m-5 rounded-xl bg-muted/40 px-4 py-5 text-sm font-medium text-muted-foreground">
@@ -293,7 +284,7 @@ function PriorityPanel({
         <div>
           <div className="hidden grid-cols-[minmax(0,1.7fr)_0.75fr_0.9fr_0.7fr] gap-4 border-b border-border bg-muted/40 px-7 py-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground md:grid">
             <span>Title</span>
-            <span>Severity</span>
+            <span>Priority</span>
             <span>Project</span>
             <span>Due</span>
           </div>
@@ -338,10 +329,7 @@ function PriorityPanel({
               <div>
                 <span className={priorityBadgeClass(task.priority)}>{priorityWord(task.priority)}</span>
               </div>
-              <div className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
-                <span className="h-2 w-2 rounded-full bg-primary" />
-                <span className="truncate">{task.list_id ? projectNames.get(task.list_id) ?? "Project" : "No project"}</span>
-              </div>
+              <ProjectCell project={task.list_id ? projects.get(task.list_id) : undefined} />
               <div className="text-sm font-medium text-muted-foreground">
                 {task.start_at || task.due_at ? formatCompactDue(task) : "Today"}
               </div>
@@ -389,13 +377,13 @@ function TodayRail({
   projectProgress: Array<{ id: string; name: string; percent: number; color: string }>;
 }) {
   return (
-    <aside
-      className="overflow-hidden rounded-[1.5rem] text-white shadow-[0_24px_64px_rgba(3,10,25,0.24)] ring-1 ring-white/10 xl:sticky xl:top-6"
-      style={{ background: "var(--pulse-hero)" }}
-    >
+    // One dark surface per screen. The rail used to share the hero's gradient,
+    // so the page opened on two competing hooks; it now reads as supporting
+    // detail beside the main column.
+    <aside className="pulse-pane overflow-hidden xl:sticky xl:top-6">
       <div className="space-y-6 p-5">
-        <DarkTimeline tasks={tasks} />
-        <DarkHabitPanel habits={habits} loggedHabitIds={loggedHabitIds} />
+        <ScheduleTimeline tasks={tasks} />
+        <HabitPanel habits={habits} loggedHabitIds={loggedHabitIds} />
         <ProjectProgressPanel projects={projectProgress} />
       </div>
       <FocusDock sessions={sessions} />
@@ -403,65 +391,78 @@ function TodayRail({
   );
 }
 
-function DarkTimeline({ tasks }: { tasks: Task[] }) {
+function ScheduleTimeline({ tasks }: { tasks: Task[] }) {
   const openTask = useUi((s) => s.openTask);
   const toggle = useToggleComplete();
+  const nextId = useNextTaskId(tasks);
 
   return (
     <section>
-      <div className="mb-4 flex items-center gap-3">
-        <DarkSectionHeader>Today timeline</DarkSectionHeader>
-        <span className="ml-auto rounded-full bg-white/12 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white/80">
-          Live
-        </span>
-      </div>
+      <SectionHeader>Schedule</SectionHeader>
       {tasks.length === 0 ? (
-        <div className="rounded-xl border border-white/10 bg-white/[0.06] px-4 py-4 text-sm font-medium text-white/75">
-          No timed tasks yet.
-        </div>
+        <p className="text-sm text-muted-foreground">Nothing at a set time today.</p>
       ) : (
-        <ol className="relative space-y-7 before:absolute before:left-2 before:top-3 before:h-[calc(100%-1.5rem)] before:w-px before:bg-white/20">
-          {tasks.map((task, index) => (
-            <li key={task.id} className="relative pl-9">
-              <span
-                className={`absolute left-0 top-1.5 h-4 w-4 rounded-full ring-4 ring-white/10 ${
-                  index % 2 === 0 ? "bg-white" : "bg-primary"
-                }`}
-              />
-              <div className="mb-2 text-sm font-semibold tracking-wide text-white/75">
-                {formatTaskRange(task)}
-              </div>
-              <button
-                type="button"
-                onClick={() => openTask(task.id)}
-                className="group flex w-full items-start gap-3 rounded-2xl border border-white/12 bg-white/[0.09] px-4 py-4 text-left shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-colors hover:border-white/20 hover:bg-white/[0.13] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
-                aria-label={`Edit ${task.title}`}
-              >
-                <Checkbox
-                  checked={!!task.completed_at}
-                  onCheckedChange={() => toggle.mutate(task)}
-                  priority={task.priority}
-                  className="mt-0.5 border-white/70 bg-transparent hover:border-white"
-                  aria-label={task.completed_at ? `Mark ${task.title} incomplete` : `Complete ${task.title}`}
+        <ol className="relative space-y-4 before:absolute before:left-[5px] before:top-2 before:h-[calc(100%-1rem)] before:w-px before:bg-border">
+          {tasks.map((task) => {
+            // The accent dot marks the task that is on now or next; everything
+            // else stays neutral so the one marker means something.
+            const isNext = task.id === nextId;
+            return (
+              <li key={task.id} className="relative pl-7">
+                <span
+                  className={`absolute left-0 top-1 h-[11px] w-[11px] rounded-full border-2 ${
+                    isNext ? "border-primary bg-primary" : "border-border bg-card"
+                  }`}
                 />
-                <div className="min-w-0 flex-1">
-                  <div className="truncate text-base font-semibold text-white group-hover:text-white">
-                    {task.title}
-                  </div>
-                  <div className="pulse-on-dark-muted mt-1 text-sm">
-                    {task.duration_minutes ? `${task.duration_minutes} minutes` : "No duration set"}
-                  </div>
+                <div
+                  className={`pulse-figure text-xs font-medium ${
+                    isNext ? "text-primary" : "text-muted-foreground"
+                  }`}
+                >
+                  {formatTaskRange(task)}
                 </div>
-              </button>
-            </li>
-          ))}
+                <div className="mt-1.5 flex items-start gap-3">
+                  <Checkbox
+                    checked={!!task.completed_at}
+                    onCheckedChange={() => toggle.mutate(task)}
+                    priority={task.priority}
+                    aria-label={task.completed_at ? `Mark ${task.title} incomplete` : `Complete ${task.title}`}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => openTask(task.id)}
+                    className="min-w-0 flex-1 truncate text-left text-sm font-medium text-foreground hover:underline"
+                    aria-label={`Edit ${task.title}`}
+                  >
+                    {task.title}
+                  </button>
+                </div>
+              </li>
+            );
+          })}
         </ol>
       )}
     </section>
   );
 }
 
-function DarkHabitPanel({
+/** The first timed task that has not finished yet. Computed after mount so the
+ *  server render and the first client render agree. */
+function useNextTaskId(tasks: Task[]) {
+  const [nextId, setNextId] = useState<string | null>(null);
+  useEffect(() => {
+    const now = Date.now();
+    const next = tasks.find((task) => {
+      if (task.completed_at || !task.start_at) return false;
+      const end = new Date(task.start_at).getTime() + (task.duration_minutes ?? 0) * 60000;
+      return end >= now;
+    });
+    setNextId(next?.id ?? null);
+  }, [tasks]);
+  return nextId;
+}
+
+function HabitPanel({
   habits,
   loggedHabitIds,
 }: {
@@ -472,37 +473,29 @@ function DarkHabitPanel({
   const router = useRouter();
 
   return (
-    <section className="border-t border-white/10 pt-5">
-      <div className="mb-3 flex items-center gap-3">
-        <DarkSectionHeader>Habits due today</DarkSectionHeader>
-        <Repeat className="pulse-on-dark-muted ml-auto h-4 w-4" />
-      </div>
+    <section className="border-t border-border pt-5">
+      <SectionHeader>Habits due today</SectionHeader>
       {habits.length === 0 ? (
-        <p className="rounded-xl border border-white/10 bg-white/[0.06] px-4 py-4 text-sm text-white/75">
-          No habits due today.
-        </p>
+        <p className="text-sm text-muted-foreground">No habits due today.</p>
       ) : (
-        <div className="space-y-2">
+        <ul className="space-y-1">
           {habits.map((habit) => {
             const done = loggedHabitIds.has(habit.id);
-            const color = habit.color || "#34d399";
+            const color = habit.color || "#10b981";
             return (
-              <div
-                key={habit.id}
-                className="flex w-full items-center gap-3 rounded-xl border border-white/10 bg-white/[0.06] px-3 py-3 text-left transition-colors hover:bg-white/[0.09]"
-              >
+              <li key={habit.id} className="pulse-row px-1">
                 <button
                   type="button"
                   onClick={() => toggle.mutate({ habitId: habit.id })}
                   disabled={toggle.isPending}
-                  className="grid h-8 w-8 shrink-0 place-items-center rounded-full border-2"
+                  className="grid h-6 w-6 shrink-0 place-items-center rounded-full border-2"
                   style={{
                     borderColor: color,
                     backgroundColor: done ? color : "transparent",
                   }}
                   aria-label={done ? `Unlog ${habit.name}` : `Log ${habit.name}`}
                 >
-                  {done && <Check className="h-3.5 w-3.5 text-white" />}
+                  {done && <Check className="h-3 w-3 text-white" />}
                 </button>
                 <button
                   type="button"
@@ -510,13 +503,19 @@ function DarkHabitPanel({
                   className="min-w-0 flex-1 text-left"
                   aria-label={`Edit ${habit.name}`}
                 >
-                  <span className="block truncate text-sm font-semibold text-white">{habit.name}</span>
-                  <span className="pulse-on-dark-muted block text-xs capitalize">{habit.cadence}</span>
+                  <span
+                    className={`block truncate text-sm font-medium ${
+                      done ? "text-muted-foreground line-through" : "text-foreground"
+                    }`}
+                  >
+                    {habit.name}
+                  </span>
                 </button>
-              </div>
+                <span className="text-xs capitalize text-muted-foreground">{habit.cadence}</span>
+              </li>
             );
           })}
-        </div>
+        </ul>
       )}
     </section>
   );
@@ -530,18 +529,18 @@ function ProjectProgressPanel({
   if (projects.length === 0) return null;
 
   return (
-    <section className="border-t border-white/10 pt-7">
-      <DarkSectionHeader>Project progress</DarkSectionHeader>
-      <div className="mt-5 space-y-5">
+    <section className="border-t border-border pt-5">
+      <SectionHeader>Project progress</SectionHeader>
+      <div className="space-y-4">
         {projects.map((project) => (
           <div key={project.id}>
-            <div className="mb-2 flex items-center gap-3 text-sm font-semibold text-white/85">
-              <span className="truncate">{project.name}</span>
-              <span className="ml-auto" style={{ color: project.color }}>
+            <div className="mb-1.5 flex items-center gap-3 text-sm">
+              <span className="truncate font-medium text-foreground">{project.name}</span>
+              <span className="pulse-figure ml-auto text-xs text-muted-foreground">
                 {project.percent}%
               </span>
             </div>
-            <div className="h-2 overflow-hidden rounded-full bg-white/18">
+            <div className="h-1.5 overflow-hidden rounded-full bg-muted">
               <div
                 className="h-full rounded-full"
                 style={{ width: `${project.percent}%`, backgroundColor: project.color }}
@@ -566,15 +565,31 @@ function FocusDock({
   const weekMinutes = sessions.reduce((sum, s) => sum + (s.actual_minutes ?? s.planned_minutes), 0);
 
   return (
-    <section className="border-t border-white/10 bg-black/15 px-6 py-5">
-      <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.05] px-4 py-3">
-        <Timer className="h-5 w-5" />
-        <div className="text-sm font-semibold text-white/85">
-          {todayMinutes} focus min today
-        </div>
-        <div className="ml-auto text-xs text-white/45">{weekMinutes} week</div>
-      </div>
-    </section>
+    <Link
+      href="/focus"
+      className="flex items-center gap-3 border-t border-border bg-muted/40 px-5 py-3.5 text-sm transition-colors hover:bg-muted/70"
+    >
+      <Timer className="h-4 w-4 text-muted-foreground" />
+      <span className="font-medium text-foreground">
+        <span className="pulse-figure">{todayMinutes}</span> min focused today
+      </span>
+      <span className="pulse-figure ml-auto text-xs text-muted-foreground">
+        {weekMinutes} min this week
+      </span>
+    </Link>
+  );
+}
+
+function ProjectCell({ project }: { project?: ProjectMeta }) {
+  if (!project) return <div className="text-sm text-muted-foreground">No project</div>;
+  return (
+    <div className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
+      <span
+        className="h-2 w-2 shrink-0 rounded-full"
+        style={{ backgroundColor: project.color ?? "hsl(var(--muted-foreground))" }}
+      />
+      <span className="truncate">{project.name}</span>
+    </div>
   );
 }
 
@@ -586,14 +601,6 @@ function SectionHeader({
   className?: string;
 }) {
   return <h2 className={`pulse-section-label mb-3 text-[12px] text-foreground/70 ${className}`}>{children}</h2>;
-}
-
-function DarkSectionHeader({ children }: { children: React.ReactNode }) {
-  return (
-    <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-white/75">
-      {children}
-    </h2>
-  );
 }
 
 function LeftoverSection({
@@ -610,11 +617,11 @@ function LeftoverSection({
       <div className="mb-3 flex flex-wrap items-center gap-2">
         <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-300">
           <AlertTriangle className="h-3.5 w-3.5" />
-          Leftover from yesterday · {tasks.length}
+          Overdue · {tasks.length}
         </div>
         <div className="ml-auto flex flex-wrap items-center gap-1.5">
           <Button size="sm" variant="outline" disabled={pending} onClick={() => onBulk("today")}>
-            All to today
+            Move to today
           </Button>
           <Button size="sm" variant="outline" disabled={pending} onClick={() => onBulk("tomorrow")}>
             Push to tomorrow
@@ -635,15 +642,21 @@ function completionPercent(openTasks: Task[], doneTasks: Task[]) {
   return Math.round((doneTasks.length / total) * 100);
 }
 
-function buildProjectProgress(tasks: Task[], projectNames: Map<string, string>) {
-  const colors = ["#34d399", "#60a5fa", "#f59e0b"];
-  const groups = new Map<string, { id: string; name: string; total: number; done: number }>();
+type ProjectMeta = { name: string; color: string | null };
+
+function plural(n: number, word: string) {
+  return `${n} ${word}${n === 1 ? "" : "s"}`;
+}
+
+function buildProjectProgress(tasks: Task[], projects: Map<string, ProjectMeta>) {
+  const groups = new Map<string, { id: string; name: string; color: string | null; total: number; done: number }>();
 
   for (const task of tasks) {
     if (!task.list_id) continue;
     const current = groups.get(task.list_id) ?? {
       id: task.list_id,
-      name: projectNames.get(task.list_id) ?? "Project",
+      name: projects.get(task.list_id)?.name ?? "Project",
+      color: projects.get(task.list_id)?.color ?? null,
       total: 0,
       done: 0,
     };
@@ -655,11 +668,11 @@ function buildProjectProgress(tasks: Task[], projectNames: Map<string, string>) 
   return Array.from(groups.values())
     .sort((a, b) => b.total - a.total)
     .slice(0, 3)
-    .map((project, index) => ({
+    .map((project) => ({
       id: project.id,
       name: project.name,
       percent: project.total === 0 ? 0 : Math.round((project.done / project.total) * 100),
-      color: colors[index % colors.length],
+      color: project.color ?? "hsl(var(--primary))",
     }));
 }
 
@@ -693,12 +706,12 @@ function formatTaskRange(task: Task) {
   const start = new Date(task.start_at);
   if (!task.duration_minutes) return formatShortTime(start);
   const end = new Date(start.getTime() + task.duration_minutes * 60000);
-  return `${formatShortTime(start)} - ${formatShortTime(end)}`;
+  return `${formatShortTime(start)} – ${formatShortTime(end)}`;
 }
 
 function formatShortTime(date: Date) {
   return date.toLocaleTimeString(undefined, {
-    hour: "2-digit",
+    hour: "numeric",
     minute: "2-digit",
   });
 }

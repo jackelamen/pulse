@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   manifest: "/manifest.webmanifest",
   title: {
     default: "Pulse",
-    template: "%s — Pulse",
+    template: "%s · Pulse",
   },
   description: "Tasks, calendar, focus, habits. The Tasks module of TheEDGEx.",
   icons: {

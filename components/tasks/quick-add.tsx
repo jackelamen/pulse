@@ -29,7 +29,7 @@ export function QuickAdd({
   defaultListId = null,
   defaultTags = [],
   autoFocus = false,
-  placeholder = "Add task — try `Email Sarah oct 25 9am !high #work ~launch` or `Offsite 11/3 all day`",
+  placeholder = "Add task, e.g. `Email Sarah oct 25 9am !high #work ~launch` or `Offsite 11/3 all day`",
   variant = "inline",
   onSubmitted,
   className,

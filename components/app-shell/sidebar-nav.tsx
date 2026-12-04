@@ -21,8 +21,7 @@ import {
   Settings,
   CircleCheckBig,
   Grid2X2,
-  Bell,
-  HelpCircle,
+  Keyboard,
   RefreshCw,
   Plus,
 } from "lucide-react";
@@ -54,7 +53,7 @@ const PINNED: NavItem[] = [
 const CALENDAR_ITEMS: NavItem[] = [
   { href: "/calendar", label: "Calendar", icon: Calendar, shortcut: "g c" },
   { href: "/upcoming", label: "Upcoming", icon: CalendarDays, shortcut: "g u" },
-  { href: "/timeline", label: "Timeline View", icon: Clock3, shortcut: "g l" },
+  { href: "/timeline", label: "Timeline", icon: Clock3, shortcut: "g l" },
 ];
 
 const HABIT_ITEMS: NavItem[] = [
@@ -87,6 +86,7 @@ export function SidebarNav({ email, name }: { email?: string | null; name?: stri
   const queryClient = useQueryClient();
   const setPaletteOpen = useUi((s) => s.setPaletteOpen);
   const openQuickAdd = useUi((s) => s.openQuickAdd);
+  const setShortcutsOpen = useUi((s) => s.setShortcutsOpen);
   const [refreshing, setRefreshing] = useState(false);
   const mode = modeForPath(path);
   const label = name || email || "Not signed in";
@@ -143,30 +143,19 @@ export function SidebarNav({ email, name }: { email?: string | null; name?: stri
           </button>
           <button
             type="button"
-            aria-label="Notifications"
-            title="Notifications are not connected yet"
-            disabled
-            className="relative grid h-10 w-10 place-items-center rounded-2xl opacity-55"
-          >
-            <Bell className="h-5 w-5" />
-          </button>
-          <button
-            type="button"
-            aria-label="Help"
-            title="Help"
+            aria-label="Keyboard shortcuts"
+            title="Keyboard shortcuts (?)"
+            onClick={() => setShortcutsOpen(true)}
             className="grid h-10 w-10 place-items-center rounded-2xl hover:bg-white/10 hover:text-white"
           >
-            <HelpCircle className="h-5 w-5" />
+            <Keyboard className="h-5 w-5" />
           </button>
         </div>
       </div>
       <div className="flex min-w-0 flex-1 flex-col overflow-y-auto border-r border-border bg-secondary/70 text-foreground dark:bg-card/80">
       <div className="flex items-center gap-3 px-4 pb-4 pt-5">
-        <div>
-          <div className="font-display text-lg font-semibold tracking-tight text-foreground">
-            {modeTitle(mode)}
-          </div>
-          <div className="pulse-eyebrow">Pulse</div>
+        <div className="font-display text-lg font-semibold tracking-tight text-foreground">
+          {modeTitle(mode)}
         </div>
         <button
           type="button"
@@ -219,7 +208,7 @@ export function SidebarNav({ email, name }: { email?: string | null; name?: stri
 
       <div className="mt-auto border-t border-border p-3 text-xs text-muted-foreground">
         <div className="flex items-center gap-2">
-          <div className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gradient-to-br from-primary to-amber-300 text-[11px] font-semibold text-white shadow-[0_8px_18px_rgba(242,92,42,0.2)]">
+          <div className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-primary text-[11px] font-semibold text-primary-foreground">
             {initialsForName(name ?? null, email?.slice(0, 1).toUpperCase() || "P")}
           </div>
           <div className="min-w-0 flex-1">

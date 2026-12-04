@@ -223,7 +223,7 @@ export function PwaRuntime() {
           <div className="flex-1 space-y-2">
             <p className="font-medium text-foreground">Enable reminders?</p>
             <p className="text-muted-foreground">
-              Allow notifications so Pulse can alert you when a task reminder fires — even when the app isn&apos;t open.
+              Allow notifications so task reminders reach you when Pulse isn&apos;t open.
             </p>
             <div className="flex gap-2">
               <button
